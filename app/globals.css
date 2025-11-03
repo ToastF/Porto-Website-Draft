@@ -1,26 +1,453 @@
-@import "tailwindcss";
+/* font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* :root {
+  --color-primary: rgb(2, 17, 28);     
+  --color-accent: rgb(208, 162, 11);      
+  --color-text: rgb(208, 162, 11);      
+  --color-text-muted: rgb(208, 162, 11); 
+  --color-bg: rgb(2, 17, 28);        
+} */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-primary: #020f1c;       
+  --color-bg: #020f1c;            
+  --color-bg-light: #111a28;      
+  
+  --color-accent: #FFD700;        
+  --color-accent-hover: #FFC107;  
+  
+  --color-text: #FFD700;           
+  --color-text-muted: #E6C200;     
+  
+  --color-white: #FFFFFF;          
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, Segoe UI, Roboto,
+    Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-bg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* typing */
+.typing-text {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 1s infinite;
+  color: var(--color-accent);
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.skill-box:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0.7rem 1.5rem rgba(0,0,0,0.25);
+}
+
+:target {
+  scroll-margin-top: 80px;
+}
+
+
+
+/* Bootstrap  */
+.btn-primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg-light); 
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: #f79b9b; 
+  border-color: #f79b9b;
+  color: var(--color-bg-light);
+}
+
+.btn-outline-primary {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg-light); 
+}
+
+/* Transisi untuk Navbar */
+.navbar {
+  transition: background-color 0.4s ease-out, box-shadow 0.4s ease-out, padding 0.3s ease-in-out;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}
+
+.navbar .nav-link {
+  font-weight: 600;
+  position: relative;     
+  padding-bottom: 0.25rem;  
+}
+
+.navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-accent); 
+  
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease-out;
+}
+
+.navbar .nav-link:hover::after {
+  transform: scaleX(1); 
+}
+
+.navbar .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Navbar saat di-scroll */
+.navbar.scrolled {
+  background-color: var(--color-bg-light) !important;
+}
+
+.navbar.scrolled .navbar-brand,
+.navbar.scrolled .nav-link {
+  color: var(--color-text) !important;
+}
+/* Link navbar saat transparan  */
+.navbar:not(.scrolled) .nav-link,
+.navbar:not(.scrolled) .navbar-brand {
+  color: var(--color-text) !important;
+}
+
+.navbar-large {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.navbar-small {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Hero Section */
+.hero-illustration-section {
+  background-color: var(--color-primary); 
+  padding-top: 2rem;
+  padding-bottom: 6rem;
+  min-height: 90vh; 
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  .hero-illustration-section {
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+    min-height: auto; 
+  }
+  
+  .hero-illustration-section .row {
+    flex-direction: column-reverse;
+  }
+
+  .navbar .nav-item.ms-lg-3 {
+    margin-left: 0 !important;
+    margin: 1.75rem; 
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Keyframes untuk animasi Fade In Up */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.5s; }
+.delay-3 { animation-delay: 0.8s; }
+
+/* Animasi untuk indikator scroll-down */
+.scroll-down-arrow {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border-left: 3px solid var(--color-text);   
+  border-bottom: 3px solid var(--color-text); 
+  transform: rotate(-45deg);
+  opacity: 0.8;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0) rotate(-45deg);
+  }
+  40% {
+    transform: translateY(-15px) rotate(-45deg);
+  }
+  60% {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+.footer-container {
+  color: var(--color-text);
+}
+
+.footer-brand {
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--color-text); 
+}
+
+.footer-heading {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--color-text);
+}
+
+.footer-text-muted,
+.footer-links-list a,
+.footer-contact-list li {
+  color: var(--color-text);
+  opacity: 0.85;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.footer-links-list li,
+.footer-contact-list li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-links-list a:hover {
+  opacity: 1; 
+  text-decoration: underline;
+}
+
+.footer-links-list,
+.footer-contact-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Ikon Sosial Media */
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-bg-light); 
+  color: var(--color-accent); 
+  font-size: 1.1rem;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.social-icon:hover {
+  background-color: var(--color-accent); 
+  color: var(--color-bg-light); 
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Copyright Bar */
+.footer-copyright {
+  border-top: 1px solid var(--color-accent); 
+  opacity: 0.7;
+}
+
+/* Animasi burger */
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.custom-toggler {
+  width: 30px;
+  height: 24px; 
+  position: relative;
+}
+
+.custom-toggler span {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  left: 0;
+  
+  transition: transform 0.3s ease-in-out, 
+              top 0.3s ease-in-out, 
+              opacity 0.3s ease-in-out;
+}
+
+.custom-toggler span:nth-child(1) {
+  top: 0;
+}
+
+.custom-toggler span:nth-child(2) {
+  top: 10px; 
+}
+
+.custom-toggler span:nth-child(3) {
+  top: 20px; 
+}
+
+.custom-toggler.open span:nth-child(1) {
+  top: 10px;
+  transform: rotate(45deg);
+}
+
+.custom-toggler.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.custom-toggler.open span:nth-child(3) {
+  top: 10px;
+  transform: rotate(-45deg);
+}
+
+/* Gaya link di dalam jawaban FAQ Accordion */
+.accordion-body a {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-underline-offset: 3px; 
+}
+
+.accordion-body a:hover {
+  text-decoration: underline; 
+}
+/* Project Card */
+.project-card {
+  width: 100%;
+  height: 500px;
+  background-color: var(--color-bg-light);
+  border-radius: 0.5rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: var(--color-text); /* ensure text color inside a tag */
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.25);
+}
+
+.project-card h5 {
+  font-weight: 600;
+  text-align: center;
+}
+
+
+/* 1. Animasi "Mengambang" untuk Hero */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.hero-illustration-section img {
+  animation: float 6s ease-in-out infinite;
+  transition: transform 0.3s ease-out;
+}
+
+.hero-illustration-section img:hover {
+  transform: scale(1.05);
+}
+
+.btn-primary,
+.btn-outline-primary,
+.btn-light {
+  transition: all 0.3s ease-out;
+}
+
+.btn-primary:hover,
+.btn-outline-primary:hover,
+.btn-light:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 15px var(--color-accent);
+}
+.btn-outline-primary:hover {
+  box-shadow: 0 4px 15px var(--color-accent);
+}
+
+.flip-card-container,
+.KEAHLIAN SECTION img {
+  transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+}
+
+.flip-card-container:hover,
+.KEAHLIAN SECTION img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+}
+
